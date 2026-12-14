@@ -1,0 +1,93 @@
+@font-face{font-family:ReportType;src:url(CourierPrime-Bold.ttf) format("truetype");font-weight:700;font-display:swap}
+#cb-report {
+  --paper:#fffdf3; --ink:#304753; --red:#b35245; --line:#c4c8bb; --blue:#477f91;
+  --type:ReportType,"Courier New",monospace;
+  outline:none; -webkit-tap-highlight-color:transparent; position:fixed; z-index:20; inset:0; background:#243c43;
+  color:var(--ink); font:600 15px/1.4 "PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;
+  font-variant-numeric:tabular-nums; touch-action:pan-y; overflow:hidden;
+}
+#cb-report *,#cb-report *:before,#cb-report *:after{box-sizing:border-box}
+#cb-report [hidden],#cb-report[hidden]{display:none!important}
+#cb-report button{color:inherit;cursor:pointer;background:transparent;min-height:44px;border:0;font:inherit;padding:0;touch-action:manipulation}
+#cb-report button:focus-visible{outline:2px dashed var(--blue);outline-offset:-3px}
+#cb-report button:active{background:#477f9117}
+#cb-report .book{margin:auto;width:min(100%,510px);height:100%;display:flex;flex-direction:column;
+  padding:max(4px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) 0 max(8px,env(safe-area-inset-left))}
+#cb-report .tabs{display:grid;grid-template-columns:48px 1fr 1fr;gap:5px;align-items:end}
+#cb-report .tabs button{background:#d5d6c6;border-radius:8px 8px 0 0;letter-spacing:2px;font-size:15px}
+#cb-report .tabs button[aria-pressed=true]{background:var(--paper);color:var(--red);box-shadow:inset 0 3px var(--red)}
+#cb-report button.back{background:transparent;color:var(--paper);display:grid;place-content:center}
+#cb-report .sheet{position:relative;isolation:isolate;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;
+  flex:1;background:var(--paper);padding:0 clamp(10px,3.7vw,21px) max(20px,env(safe-area-inset-bottom));
+  box-shadow:0 2px 0 3px #e6e2ce,0 4px 0 5px #9a9d8a;scrollbar-width:thin;scrollbar-color:var(--line) transparent;
+  background-image:repeating-linear-gradient(2deg,#7c663005 0px,transparent 1px,transparent 4px)}
+#cb-report .unfold{transform-origin:top;animation:cb-unfold .31s ease-out}
+@keyframes cb-unfold{from{transform:perspective(900px) rotateX(-12deg) scaleY(.92);opacity:.45}to{transform:none;opacity:1}}
+#cb-report .mast{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:10px;padding:13px 0 10px;border-bottom:4px double var(--ink)}
+#cb-report .brand{display:flex;align-items:center;flex-direction:column;font:italic 900 20px/1 Georgia,serif;letter-spacing:-.9px;transform:rotate(-5deg);color:var(--red)}
+#cb-report .brand svg{width:55px;height:25px;margin-bottom:1px}
+#cb-report h1,#cb-report h2,#cb-report p{margin:0}
+#cb-report .heading{text-align:center;border-left:1px solid var(--line)}
+#cb-report h1{font:900 clamp(23px,6.8vw,30px)/1.25 "Noto Serif TC","Songti TC","Noto Serif CJK TC",serif;letter-spacing:.16em;text-indent:.16em}
+#cb-report small{display:block;font:700 11px/1.3 var(--type);letter-spacing:.15em;margin-top:3px}
+#cb-report .profile{display:flex;gap:10px;align-items:center;padding:9px 0}
+#cb-report .portrait{height:44px;width:44px;padding:2px;transform:rotate(-3deg);border:1px solid var(--line);background:#fff;box-shadow:1px 2px 2px #30475321;flex:none;display:grid;place-items:center;color:var(--blue)}
+#cb-report .portrait img{height:38px;width:38px;display:block;object-fit:cover;filter:saturate(.68)}
+#cb-report .identity{flex:1;min-width:0}
+#cb-report .name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:17px}
+#cb-report .typed{font:700 15px/1.25 var(--type)}
+#cb-report .date{font-size:12px;text-align:right}
+#cb-report .date time{display:block;margin-top:2px;font-size:14px}
+#cb-report .modes{display:flex;border-block:1px solid var(--line);align-items:center}
+#cb-report .modes button{position:relative;flex:1;font-size:14px}
+#cb-report .modes button+button:before{position:absolute;left:0;top:12px;height:20px;width:1px;background:var(--line);content:""}
+#cb-report .modes button[aria-pressed=true]{color:var(--red);font-weight:800}
+#cb-report .modes button[aria-pressed=true]:after{content:"";position:absolute;bottom:-1px;left:14%;right:14%;height:3px;background:var(--red);transform:rotate(-1.5deg)}
+#cb-report .radar{width:100%;display:block;max-height:370px;margin:6px auto 7px;overflow:visible}
+#cb-report .radar text{fill:var(--ink);font-weight:700;text-anchor:middle;font-size:14px}
+#cb-report .radar .tick{font:700 10.5px var(--type);fill:#506869;paint-order:stroke;stroke:var(--paper);stroke-width:2.5px}
+#cb-report .radar .value{font:700 20px var(--type);fill:var(--blue)}
+#cb-report .radar .waiting{fill:var(--red);font-size:16px;letter-spacing:2px;paint-order:stroke;stroke:var(--paper);stroke-width:6px}
+#cb-report .review{padding:9px 12px 10px 14px;background:#f2f0e6;border-left:2px solid var(--red);font-size:15px;line-height:1.55}
+#cb-report .review h2{font-size:12px;letter-spacing:2px;color:var(--red);margin-bottom:2px}
+#cb-report .grade-row{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:11px 4px 12px}
+#cb-report .grade{width:66px;height:70px;color:var(--red);transform:rotate(-9deg)}
+#cb-report .grade-title{font-size:15px;font-weight:800}
+#cb-report .average{font-size:12px;margin-top:5px}
+#cb-report .average b{display:inline-block;font:700 20px var(--type);margin-left:5px;color:var(--red)}
+#cb-report .seal{color:var(--red);width:78px;height:78px;transform:rotate(11deg);flex:none}
+#cb-report .imprint{animation:cb-imprint .28s ease-out .28s backwards}
+@keyframes cb-imprint{0%{opacity:0;scale:1.5}65%{opacity:1;scale:.94}100%{scale:1}}
+#cb-report .stats{display:grid;grid-template-columns:1fr 1fr;border-top:3px double var(--ink);border-bottom:1px solid var(--ink)}
+#cb-report .stat{padding:10px 8px;display:flex;align-items:baseline;justify-content:space-between;gap:3px;font-size:13px;flex-wrap:wrap}
+#cb-report .stat:nth-child(odd){border-right:1px solid var(--line);padding-left:1px}
+#cb-report .stat:nth-child(even){padding-right:1px}
+#cb-report .stat:nth-child(n+3){border-top:1px solid var(--line)}
+#cb-report .stat b{font:700 17px/1.3 var(--type)}
+#cb-report footer{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:18px;border-top:1px dashed var(--line);padding:12px 0 5px;font:700 11px/1.55 var(--type);letter-spacing:.05em}
+#cb-report .barcode{width:31%;height:32px;background:repeating-linear-gradient(90deg,currentColor 0 2px,transparent 2px 4px,currentColor 4px 5px,transparent 5px 8px,currentColor 8px 11px,transparent 11px 12px,currentColor 12px 13px,transparent 13px 16px,currentColor 16px 20px,transparent 20px 23px)}
+#cb-report .row{display:grid;grid-template-columns:14% 17% 31% 20% 18%;align-items:center;text-align:center;width:100%;font-size:14px;border-bottom:1px solid var(--line);padding:11px 0;min-height:58px}
+#cb-report .row-head{font-size:12px;border-bottom:3px double var(--ink);min-height:40px}
+#cb-report .row .typed{font-size:14px;overflow-wrap:anywhere}
+#cb-report .row time{font:700 13px/1.3 var(--type);white-space:pre-line}
+#cb-report .first{color:var(--red);font-weight:800}
+#cb-report .pager{display:flex;align-items:center;justify-content:space-between;margin:10px 0}
+#cb-report .pager button,#cb-report .message button{border:1px solid var(--line);padding:0 14px}
+#cb-report .pager button:disabled{opacity:.38}
+#cb-report .message{text-align:center;padding:38px 0}
+#cb-report .message button{display:block;margin:12px auto}
+#cb-report .detail h2{font-size:22px;text-align:center;letter-spacing:3px;padding:24px 0 12px}
+#cb-report .detail .stat{border:0;border-bottom:1px solid var(--line);padding:15px 12px;font-size:16px}
+#cb-report .detail .stat b{font-size:21px}
+#cb-report .detail .seal{display:block;margin:22px 10px 0 auto;width:95px;height:95px}
+#cb-report .detail .first b{font-size:30px}
+@media(max-width:360px){
+  #cb-report .stat{font-size:12px;padding:9px 5px}
+  #cb-report .stat b{font-size:15px}
+  #cb-report .grade-row{gap:6px}
+  #cb-report .grade{width:53px}
+  #cb-report .seal{width:65px}
+  #cb-report .row,#cb-report .row .typed{font-size:12px}
+  #cb-report .row time{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){#cb-report .unfold,#cb-report .imprint{animation:none}}
